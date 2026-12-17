@@ -1,3 +1,5 @@
+# Korrekturen von TNKR
+
 import unittest
 import sys
 import os
@@ -7,7 +9,7 @@ import pytest
 # Add the parent directory to the path so we can import the modules
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from src.s1720 import add_numbers, test_values
+from src.s1720 import add_numbers, test_values as check_values
 
 class TestS1720(unittest.TestCase):
     def test_add_numbers_positive(self):
@@ -34,25 +36,17 @@ class TestS1720(unittest.TestCase):
         mock_print.assert_called_with("The sum is: 8.0")
     
     def test_test_values(self):
-        """Test the test_values function - should always pass with non-empty values"""
-        # This test passes even though the function has a noncompliant assertion
-        # because (True, True) evaluates to True in Python
-        test_values(True, True)
-        
-        # Testing with different values to understand behavior
+        check_values(True, True)
         with pytest.raises(AssertionError):
-            test_values(False, True)
-        
+            check_values(False, True)
         with pytest.raises(AssertionError):
-            test_values(False, False)
+            check_values(False, False)
+        with pytest.raises(AssertionError):
+            check_values(True, False)
 
-    # We don't directly test noncompliant() because it has an index error
-    # and calls an undefined foo() function, but we can test its expected error
-    def test_noncompliant_function_raises_error(self):
-        """Test that noncompliant function raises the expected error"""
+    def test_last_element(self):
         from src.s1720 import noncompliant
-        with self.assertRaises((NameError, IndexError)):
-            noncompliant()
+        self.assertEqual(noncompliant(), 3)
 
 if __name__ == '__main__':
     unittest.main()

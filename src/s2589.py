@@ -1,14 +1,12 @@
-import random
+# Korrekturen von TNKR
 
 def is_positive(value):
-    if value > 0:
-        return True
+    return value > 0
 
 def main():
     value = int(input("Enter a number: "))
 
-    # Gratuitous Boolean expression
-    if is_positive(value) == True:
+    if is_positive(value):
         print("The number is positive.")
     else:
         print("The number is not positive.")

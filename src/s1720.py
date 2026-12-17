@@ -1,3 +1,5 @@
+# Korrekturen von TNKR
+
 def add_numbers(a, b):
     """
     Adds two numbers and returns the result.
@@ -19,7 +21,7 @@ if __name__ == "__main__":
 
 def noncompliant():
     ls = [1, 2, 3]
-    foo(ls[3])  # Noncompliant
+    return ls[-1]
 
 
 
