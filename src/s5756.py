@@ -1,3 +1,4 @@
+# TNKR
 class Calculator:
     def __init__(self):
         self.value = 0
@@ -27,4 +28,5 @@ digest = scrypt(password, salt=salt, key_len=32, N=2**17, r=8, p=1)
 
 
 def fpn(a):
-  return i + a d
+    i = 10
+    return i + a
