@@ -1,7 +1,12 @@
 from mysql.connector import connection
 import os
-password = os.getenv('DB_PASSWORD')
-connection.MySQLConnection(host='localhost', user='sonarsource', password)  
+
+if __name__ == "__main__":
+    password = os.getenv('DB_PASSWORD')
+    if not password:
+        raise ValueError("DB_PASSWORD fehlt")
+    db = connection.MySQLConnection(host='localhost', user='sonarsource', password=password)
+    db.close()
 
 
 class MyClass(object):
@@ -12,7 +17,8 @@ class MyClass(object):
 
 
 def myfunc(param):
-    print(param.test())  
+    if param is not None:
+        print(param.test())
 
 
 #adding something for commit
